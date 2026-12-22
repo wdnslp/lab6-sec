@@ -1,0 +1,4 @@
+.env
+storage/
+reports/
+app/public/uploads/
