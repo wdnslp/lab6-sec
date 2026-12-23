@@ -1,9 +1,35 @@
-# Лабораторна № 6 — заготовка для студента
-Навчальний ВРАЗЛИВИЙ застосунок (PHP + MySQL). Лише для локального запуску.
+# Лабораторна робота № 6
 
-    cp .env.example .env
-    docker compose up -d --build        # http://localhost:8086
-    bash tests/attack_tests.sh http://localhost:8086
+Якимець А. Є., група КІ-251
 
-Облікові записи: admin/admin123, anna/qwerty, petro/123456.
-Завдання — у Moodle. Код змінюйте в `app/`. Файл `.env` та `reports/` у git не комітьте.
+Навчальний сайт на PHP і MySQL з вразливостями. У першому коміті вразлива версія, далі виправлення. Запускати тільки локально.
+
+## Запуск
+
+```bash
+cp .env.example .env
+docker compose up -d --build
+```
+
+Сайт: http://localhost:8086
+
+## Перевірка
+
+```bash
+docker compose cp tests/attack_tests.sh web:/tmp/
+docker compose exec web bash /tmp/attack_tests.sh http://localhost
+```
+
+До виправлень тест знаходив 12 вразливостей з 12, після виправлень 0.
+
+## Що виправлено
+
+- SQL-ін'єкції у вході та пошуку
+- XSS у пошуку та гостьовій книзі
+- CSRF у формах
+- перегляд чужого профілю
+- переказ від'ємної суми
+- завантаження PHP-файлів
+- показ помилок SQL
+- заголовки, cookie і сесія
+- сайт працює з БД від `app_sec`, а не від root
